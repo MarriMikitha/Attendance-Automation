@@ -1,0 +1,251 @@
+{
+  "name": "Attendance WhatsApp + PDF Report",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9a252718-d41f-4147-8b67-c63a9c7c3963",
+              "leftValue": "={{ $json.attendence }}",
+              "rightValue": 75,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "57ed2f92-3941-47c2-ac41-8e7d12e22a26",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "attendance",
+        "message": "=Hi{{ $json.name }} ,\n\nYour attendance is {{ $json.attendence }} %. \nGreat job maintaining good attendance! Keep it up and continue your consistent effort.\n- College Administration\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        -96
+      ],
+      "id": "73f17f56-3b7b-45e9-b9c5-9a0e7d4a844a",
+      "name": "Send a message",
+      "webhookId": "03bbf986-bd1b-4557-82bf-cbc1ade56dfc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WHrHTu8oT41xnorB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.email }}",
+        "subject": "Attendance",
+        "message": "=Hi{{ $json.name }} ,\n\nYour attendance is {{ $json.attendence }} %. \nIt is below the required 75%. Please attend classes regularly to improve your attendance.\n\n- College Administration",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        160
+      ],
+      "id": "8d425735-1cae-44d5-b14f-203bc6b3880c",
+      "name": "Send a message1",
+      "webhookId": "4b1a9d36-842e-4779-83ae-43dee96c8539",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WHrHTu8oT41xnorB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "12NgGnILhNuOvOgcW2cb4XIQDcD_WdVqBXodONDQNEEA",
+          "mode": "list",
+          "cachedResultName": "Attendence",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12NgGnILhNuOvOgcW2cb4XIQDcD_WdVqBXodONDQNEEA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12NgGnILhNuOvOgcW2cb4XIQDcD_WdVqBXodONDQNEEA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "db00a67c-9c9d-4030-9510-0239351f3b53",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "JZ777M2rUbGmAxkZ",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Google Sheets Trigger": [
+      {
+        "json": {
+          "name": "Arya",
+          "rollno": 1,
+          "email": "rmikitha@gmail.com",
+          "attendence": 95
+        }
+      },
+      {
+        "json": {
+          "name": "Riya",
+          "rollno": 2,
+          "email": "marrimikitha@gmail.com",
+          "attendence": 45
+        }
+      },
+      {
+        "json": {
+          "name": "Shareena",
+          "rollno": 3,
+          "email": "shareenashaik581@gmail.com",
+          "attendence": 65
+        }
+      },
+      {
+        "json": {
+          "name": "Pujitha",
+          "rollno": 4,
+          "email": "gpujitha@gmail.com",
+          "attendence": 35
+        }
+      },
+      {
+        "json": {
+          "name": "Saanvi",
+          "rollno": 5,
+          "email": "saanvi123@gmail.com",
+          "attendence": 78
+        }
+      },
+      {
+        "json": {
+          "name": "Suraj",
+          "rollno": 6,
+          "email": "suraj@gmail.com",
+          "attendence": 74
+        }
+      },
+      {
+        "json": {
+          "name": "Kiran",
+          "rollno": 7,
+          "email": "kiran75@gmail.com",
+          "attendence": 89
+        }
+      },
+      {
+        "json": {
+          "name": "Ram",
+          "rollno": 8,
+          "email": "ram11@gmail.com",
+          "attendence": 93
+        }
+      },
+      {
+        "json": {
+          "name": "Arjun",
+          "rollno": 9,
+          "email": "parjun@gmail.com",
+          "attendence": 24
+        }
+      },
+      {
+        "json": {
+          "name": "Sravani",
+          "rollno": 10,
+          "email": "ssravani@gmail.com",
+          "attendence": 80
+        }
+      }
+    ]
+  },
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5328e435-de6e-4a2d-83f5-15e4c843d9d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ac59602e6d80f572de996f06866ed1ba31e4b2b9e8af155d04055061f2e5bd1"
+  },
+  "id": "Qn8FCl8YeaZit1Ej",
+  "tags": []
+}
